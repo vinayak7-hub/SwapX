@@ -1,2 +1,2 @@
 # SwapX
-This is our Web Technology and Software Engineering, project
+This is our Web Technology and Software Engineering project
