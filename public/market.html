@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwapX — Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="mainNav">
+        <div class="logo" onclick="goHome()"><i class="fa-solid fa-right-left"></i> SwapX</div>
+        <div class="nav-icons">
+            <div class="nav-btn-sell" onclick="attemptOpenSeller()"><i class="fa-solid fa-store"></i> Seller Hub</div>
+            <i class="fa-solid fa-headset" onclick="switchView('supportView')" title="Support"></i>
+            <i class="fa-solid fa-circle-half-stroke" onclick="toggleTheme()" title="Theme"></i>
+            <i class="fa-solid fa-user" onclick="switchView('profileView')" title="Profile"></i>
+        </div>
+    </nav>
+
+    <section id="marketView" class="view-section">
+        <div class="search-bar-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search books, drafters, tech..." onkeyup="handleSearch()">
+        </div>
+
+        <div class="filter-row">
+            <button class="chip" onclick="renderGrid('All')">All</button>
+            <button class="chip" onclick="renderGrid('Books')">Books</button>
+            <button class="chip" onclick="renderGrid('Tech')">Tech</button>
+            <button class="chip" onclick="renderGrid('Tools')">Tools</button>
+        </div>
+        <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="detailsView" class="view-section">
+        <button class="btn btn-outline btn-back" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <div class="details-container">
+            <img id="detailImg" src="" class="detail-img">
+            <div class="detail-copy">
+                <h1 id="detailTitle">Title</h1>
+                <h2 id="detailPrice">₹0</h2>
+                <div class="verified-tag"><i class="fa-solid fa-check"></i> Verified seller</div>
+                <p id="detailDesc">...</p>
+                <div class="detail-actions">
+                    <button class="btn btn-primary" onclick="goToPayment()"><i class="fa-solid fa-lock"></i> Buy with escrow</button>
+                    <button class="btn btn-outline" onclick="openSellerChat()"><i class="fa-regular fa-comment-dots"></i> Message seller</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="paymentView" class="view-section">
+        <button class="btn btn-outline btn-back" onclick="switchView('detailsView')"><i class="fa-solid fa-xmark"></i> Cancel</button>
+        <div class="payment-container">
+            <h2 class="section-title">Secure checkout</h2>
+            <div class="pay-total">Total to pay: <strong id="payAmount">₹0</strong></div>
+
+            <div class="payment-toggle">
+                <div class="pay-opt active" id="optUpi" onclick="togglePaymentMethod('upi')">UPI / QR</div>
+                <div class="pay-opt" id="optCard" onclick="togglePaymentMethod('card')">Credit card</div>
+                <div class="pay-opt" id="optCod" onclick="togglePaymentMethod('cod')">Cash (COD)</div>
+            </div>
+
+            <div id="upiSection">
+                <div class="qr-box">
+                    <img id="qrCodeImg" src="" class="qr-img">
+                    <p class="upi-handle">store@upi</p>
+                </div>
+                <p class="hint-text">Scan to pay via GPay / PhonePe</p>
+            </div>
+
+            <div id="cardSection" style="display:none;">
+                <div class="form-group"><label>Card number</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="16"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+                    <div class="form-group"><label>CVV</label><input type="password" placeholder="123"></div>
+                </div>
+            </div>
+
+            <div id="codSection" class="cod-box" style="display:none;">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <p class="cod-title">Pay cash on delivery</p>
+                <p class="hint-text">Pay the seller directly when you meet them.</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="processPayment()">Confirm order</button>
+        </div>
+    </section>
+
+    <section id="sellerView" class="view-section">
+        <div class="section-head">
+            <h2 class="section-title">Seller Hub</h2>
+            <div class="head-actions">
+                <button class="btn btn-outline btn-auto" onclick="switchToBuyer()"><i class="fa-solid fa-bag-shopping"></i> Marketplace</button>
+                <button class="btn btn-primary btn-auto" onclick="openSellModal()"><i class="fa-solid fa-plus"></i> List item</button>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-num" id="statEarnings">₹0</div>
+                <div class="stat-label">Total earnings</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statActive">0</div>
+                <div class="stat-label">Active listings</div>
+            </div>
+        </div>
+        <h3 class="subsection-title">My inventory</h3>
+        <div id="inventoryList" class="list-stack"></div>
+    </section>
+
+    <section id="profileView" class="view-section">
+        <div class="profile-head">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <h2 id="profileName">User</h2>
+            <p id="profileStatus" class="profile-status">Member</p>
+            <button class="btn btn-danger btn-auto" onclick="logout()">Log out</button>
+        </div>
+        <h3 class="subsection-title">My orders</h3>
+        <div id="ordersList" class="list-stack"></div>
+    </section>
+
+    <section id="supportView" class="view-section">
+        <h2 class="section-title"><i class="fa-solid fa-headset"></i> Customer care</h2>
+        <div class="track-box">
+            <h3>Track your order</h3>
+            <div class="track-form">
+                <input type="number" id="trackInput" placeholder="Enter order ID">
+                <button class="btn btn-primary btn-auto" onclick="trackOrder()">Track</button>
+            </div>
+            <div id="trackResult" class="track-result">
+                <h4>Order found: <span id="trackTitle">Item</span></h4>
+                <div class="track-step"><div class="step-dot"></div> Order placed</div>
+                <div class="track-step"><div class="step-dot"></div> Seller notified</div>
+                <div class="track-step" id="trackStatusStep"><div class="step-dot"></div> <span>Current status: <strong id="trackStatusVal">Held</strong></span></div>
+            </div>
+        </div>
+        <h3 class="subsection-title">Common issues</h3>
+        <div class="faq-card">
+            <strong>Payment failed?</strong>
+            <p>Check your internet. Funds are safe in escrow if deducted.</p>
+        </div>
+    </section>
+
+    <div class="chat-window" id="sellerWindow">
+        <div class="chat-header human"><span>Chat with seller</span> <span class="chat-close" onclick="closeSellerChat()">✖</span></div>
+        <div class="chat-body" id="sellerBody">
+            <div class="msg human">Hi! I saw you're interested.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="sellerInput" placeholder="Message..." onkeypress="handleSellerEnter(event)">
+            <button class="btn btn-primary btn-send" onclick="sendSellerMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div id="sellModal" class="modal-overlay">
+        <div class="modal-box">
+            <h2 class="modal-title">List new item</h2>
+            <div class="upload-preview" id="sellImgPreview" onclick="document.getElementById('sellImgInput').click()">
+                <div class="upload-placeholder">
+                    <i class="fa-solid fa-cloud-arrow-up"></i><br>Click to upload image (required)
+                </div>
+            </div>
+            <input type="file" id="sellImgInput" accept="image/*" style="display:none;" onchange="previewImage(this)">
+            <p id="sellError" class="error-msg">⚠ Please upload an image!</p>
+
+            <div class="form-group"><label>Title</label><input type="text" id="sellTitle"></div>
+            <div class="form-group"><label>Price (₹)</label><input type="number" id="sellPrice"></div>
+            <div class="form-group"><label>Category</label>
+                <select id="sellCat"><option>Books</option><option>Tech</option><option>Tools</option></select>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <div class="desc-row">
+                    <textarea id="sellDesc" placeholder="Details..."></textarea>
+                    <button class="btn btn-assist" onclick="generateAiDesc()" title="Auto-write a description">✨ Assist</button>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="submitListing()">Publish</button>
+            <button class="btn btn-outline" onclick="document.getElementById('sellModal').style.display='none'">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

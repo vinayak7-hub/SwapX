@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Sign up — SwapX</title>
+</head>
+<body>
+    <section class="auth-box wide">
+        <div class="brandmark"><i id="roleIcon" class="fa-solid fa-bag-shopping"></i></div>
+        <h1 id="roleTitle">Create buyer account</h1>
+        <p class="tagline">Use your KLE Tech college email.</p>
+
+        <div id="signupForm" style="display:none;">
+            <div id="upgradeInfo" class="upgrade-info" style="display:none;">
+                <span id="upgradeText"></span> <a onclick="notYou()">Not you? Log out</a>
+            </div>
+
+            <div id="fullFields">
+                <div class="form-group"><label for="regEmail">College email</label>
+                    <input type="email" id="regEmail" placeholder="name@kletech.ac.in" autocomplete="email"></div>
+                <div class="form-group"><label for="regName">Full name</label>
+                    <input type="text" id="regName" placeholder="Full name" autocomplete="name"></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="regUsn">USN</label>
+                        <input type="text" id="regUsn" placeholder="01FE25BCS123"></div>
+                    <div class="form-group"><label for="regDob">Date of birth</label>
+                        <input type="date" id="regDob"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="regSem">Semester</label>
+                        <select id="regSem"><option value="">Select</option></select></div>
+                    <div class="form-group"><label for="regDept">Department</label>
+                        <select id="regDept"><option value="">Select</option></select></div>
+                </div>
+            </div>
+
+            <div class="form-group" id="upiGroup" style="display:none;"><label for="regUpi">UPI ID</label>
+                <input type="text" id="regUpi" placeholder="name@okhdfcbank"></div>
+
+            <div id="passFields" class="form-row">
+                <div class="form-group"><label for="regPass">Create password</label>
+                    <input type="password" id="regPass" placeholder="Min 8 characters" autocomplete="new-password"></div>
+                <div class="form-group"><label for="regPass2">Confirm password</label>
+                    <input type="password" id="regPass2" placeholder="Re-enter password" autocomplete="new-password"></div>
+            </div>
+
+            <p class="form-error" id="formError"></p>
+            <button class="btn btn-primary" id="signupBtn" onclick="handleSignup()">Create account</button>
+        </div>
+
+        <p class="switch-row">Already have an account? <a id="loginLink" href="login.html">Log in</a></p>
+        <p class="switch-row"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back</a></p>
+    </section>
+    <script src="auth.js"></script>
+    <script>initSignup();</script>
+</body>
+</html>
