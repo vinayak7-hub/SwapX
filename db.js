@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'swapx',
   dateStrings: true,          // DATE columns come back as 'YYYY-MM-DD' strings
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10
 });

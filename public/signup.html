@@ -43,6 +43,44 @@
             <div class="form-group" id="upiGroup" style="display:none;"><label for="regUpi">UPI ID</label>
                 <input type="text" id="regUpi" placeholder="name@okhdfcbank"></div>
 
+            <div id="tutorFields" style="display:none;">
+                <div class="tutor-reg-divider">Offline Tutor Profile</div>
+                <div class="form-group">
+                    <label for="regTutorSubjects">Subjects you can teach (comma-separated)</label>
+                    <input type="text" id="regTutorSubjects" placeholder="e.g. C Programming, Data Structures, DBMS">
+                </div>
+                <div class="form-group">
+                    <label for="regTutorBio">Short tutor description</label>
+                    <textarea id="regTutorBio" rows="3" placeholder="e.g. Second-year CSE student. I can teach C programming, Data Structures and basic DBMS concepts through practical examples."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regTutorLoc">Preferred offline campus location</label>
+                        <input type="text" id="regTutorLoc" placeholder="e.g. Library Study Room 2 / CS Block">
+                    </div>
+                    <div class="form-group">
+                        <label for="regTutorTokens">Tokens per session</label>
+                        <input type="number" id="regTutorTokens" min="1" max="10000" value="50">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regTutorExp">Teaching experience (optional)</label>
+                    <input type="text" id="regTutorExp" placeholder="e.g. Mentored 1st-year juniors in C lab">
+                </div>
+                <div class="form-group">
+                    <label>Available days &amp; time slots (offline on campus)</label>
+                    <div class="slot-builder">
+                        <select id="regSlotDay">
+                            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                        </select>
+                        <input type="text" id="regSlotTime" placeholder="e.g. 4:00 PM - 5:00 PM">
+                        <button type="button" class="btn btn-outline btn-auto" onclick="addSignupSlot()">+ Add Slot</button>
+                    </div>
+                    <div id="regSlotsList" class="slot-chips"></div>
+                </div>
+            </div>
+
             <div id="passFields" class="form-row">
                 <div class="form-group"><label for="regPass">Create password</label>
                     <input type="password" id="regPass" placeholder="Min 8 characters" autocomplete="new-password"></div>
