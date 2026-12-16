@@ -1,78 +1,80 @@
 /* ============================================================
    SwapX — Campus Marketplace
-   Theme: Deep Emerald Green, Warm Ivory & Champagne Gold
+   Theme: Palette 42 — Deep Ocean & Dusty Rose
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-    --ink: #202923;           /* Dark Charcoal */
-    --ink-soft: #6C655B;      /* Muted Warm Grey */
-    --paper: #F3EBDD;         /* Warm Beige (Main Background) */
-    --surface: #EDE2D0;       /* Soft Sand Beige (Card Background) */
-    --surface-muted: #E5D6C1; /* Light Warm Brown (Secondary Background) */
-    --input-bg: #F6EFE4;      /* Cream Beige (Input Background) */
-    --hover-bg: #DDCBB2;      /* Muted Beige (Hover Background) */
-    --on-emerald: #FFF8EC;    /* Warm Off-White on Dark Emerald */
-    --line: #D6C4A9;          /* Warm Beige Border */
-    --line-strong: #C3AF91;
+    --ink: #253238;           /* Main text */
+    --ink-soft: #4F636B;      /* Muted slate text */
+    --heading: #193C48;       /* Deep Ocean headings */
+    --paper: #E8DAD2;         /* Rose Cream (Main page background) */
+    --surface: #FFFFFF;       /* White (Product cards & content panels) */
+    --surface-muted: #D1BDB1; /* Warm Blush (Secondary sections) */
+    --input-bg: #FFFFFF;      /* White input background */
+    --hover-bg: #DFCFC6;      /* Soft Rose Cream hover */
+    --on-emerald: #FFFFFF;    /* Crisp White on Deep Ocean */
+    --line: #D2C0B6;          /* Border */
+    --line-strong: #B8A397;
 
-    /* Core brand tokens (unchanged) */
-    --forest: #145A46;        /* Deep Emerald Green */
-    --forest-deep: #237A5B;   /* Forest Green */
-    --forest-soft: rgba(20, 90, 70, 0.10);
-    --mustard: #D6AE63;       /* Champagne Gold */
-    --mustard-deep: #B98E41;
-    --mustard-soft: rgba(214, 174, 99, 0.22);
-    --success: #27865B;       /* Success Green */
-    --brick: #D9534F;         /* Error Red */
-    --brick-soft: rgba(217, 83, 79, 0.14);
+    /* Core brand tokens */
+    --forest: #193C48;        /* Deep Ocean */
+    --forest-deep: #315E69;   /* Muted Teal (Hover accents) */
+    --forest-soft: rgba(25, 60, 72, 0.10);
+    --mustard: #B77D79;       /* Dusty Rose (Primary buttons & highlights) */
+    --mustard-deep: #9D6460;
+    --mustard-soft: rgba(183, 125, 121, 0.18);
+    --success: #2F7A57;
+    --brick: #C44545;
+    --brick-soft: rgba(196, 69, 69, 0.14);
 
-    --btn-brand: #145A46;
-    --btn-brand-hover: #237A5B;
-    --ring: rgba(20, 90, 70, 0.22);
-    --nav-bg: #145A46;
+    --btn-brand: #B77D79;     /* Dusty Rose primary button */
+    --btn-brand-hover: #315E69; /* Muted Teal hover accent */
+    --ring: rgba(183, 125, 121, 0.35);
+    --nav-bg: #193C48;        /* Deep Ocean Navbar & Footer */
 
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 24px;
-    --shadow-card: 0 2px 8px rgba(20, 40, 32, 0.04), 0 8px 22px -8px rgba(20, 40, 32, 0.08);
-    --shadow-hover: 0 10px 24px -6px rgba(20, 40, 32, 0.12), 0 18px 36px -12px rgba(20, 90, 70, 0.18);
-    --shadow-float: 0 22px 50px -14px rgba(16, 36, 28, 0.22), 0 4px 14px rgba(16, 36, 28, 0.08);
+    --shadow-card: 0 2px 8px rgba(25, 60, 72, 0.06), 0 8px 22px -8px rgba(25, 60, 72, 0.10);
+    --shadow-hover: 0 10px 24px -6px rgba(25, 60, 72, 0.14), 0 18px 36px -12px rgba(49, 94, 105, 0.20);
+    --shadow-float: 0 22px 50px -14px rgba(25, 60, 72, 0.28), 0 4px 14px rgba(25, 60, 72, 0.10);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 body.dark-mode {
-    --ink: #F2F5F1;
-    --ink-soft: #9FB0A5;
-    --paper: #0E1915;
-    --surface: #15241E;
-    --surface-muted: #1D3129;
-    --input-bg: #0E1915;
-    --hover-bg: #243C32;
-    --on-emerald: #F2F5F1;
-    --line: rgba(242, 245, 241, 0.11);
-    --line-strong: rgba(242, 245, 241, 0.22);
+    --ink: #E8DAD2;
+    --ink-soft: #C7B3A8;
+    --heading: #E8DAD2;
+    --paper: #10242C;
+    --surface: #193C48;
+    --surface-muted: #244B58;
+    --input-bg: #14303A;
+    --hover-bg: #315E69;
+    --on-emerald: #FFFFFF;
+    --line: rgba(232, 218, 210, 0.15);
+    --line-strong: rgba(183, 125, 121, 0.40);
 
-    --forest: #2BA883;
-    --forest-deep: #1F8768;
-    --forest-soft: rgba(43, 168, 131, 0.15);
-    --mustard: #DFBA74;
-    --mustard-deep: #C59B4D;
-    --mustard-soft: rgba(223, 186, 116, 0.16);
-    --success: #34A773;
-    --brick: #E46B67;
-    --brick-soft: rgba(228, 107, 103, 0.16);
+    --forest: #B77D79;
+    --forest-deep: #315E69;
+    --forest-soft: rgba(183, 125, 121, 0.18);
+    --mustard: #B77D79;
+    --mustard-deep: #D1BDB1;
+    --mustard-soft: rgba(183, 125, 121, 0.20);
+    --success: #4AA378;
+    --brick: #E06C6C;
+    --brick-soft: rgba(224, 108, 108, 0.18);
 
-    --btn-brand: #2BA883;
-    --btn-brand-hover: #1F8768;
-    --ring: rgba(43, 168, 131, 0.28);
-    --nav-bg: #103F31;
+    --btn-brand: #B77D79;
+    --btn-brand-hover: #315E69;
+    --ring: rgba(183, 125, 121, 0.32);
+    --nav-bg: #122B34;
 
-    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35), 0 10px 26px -8px rgba(0, 0, 0, 0.48);
-    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.52), 0 18px 38px -12px rgba(43, 168, 131, 0.22);
-    --shadow-float: 0 26px 64px -12px rgba(0, 0, 0, 0.72);
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.38), 0 10px 26px -8px rgba(0, 0, 0, 0.52);
+    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.58), 0 18px 38px -12px rgba(49, 94, 105, 0.26);
+    --shadow-float: 0 26px 64px -12px rgba(0, 0, 0, 0.76);
 }
 
 /* --- KEYFRAME ANIMATIONS --- */
@@ -139,6 +141,7 @@ h1, h2, h3, h4, .logo, .brandmark {
     font-family: 'Fraunces', Georgia, serif;
     letter-spacing: -0.02em;
     font-optical-sizing: auto;
+    color: var(--heading);
 }
 
 /* Custom Scrollbar */
@@ -189,11 +192,12 @@ h1, h2, h3, h4, .logo, .brandmark {
     background: var(--btn-brand);
     color: #FFFFFF;
     width: 100%;
-    box-shadow: 0 6px 18px -4px rgba(20, 90, 70, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-shadow: 0 6px 18px -4px rgba(25, 60, 72, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .btn-primary:hover:not(:disabled) {
     background: var(--btn-brand-hover);
-    box-shadow: 0 10px 26px -4px rgba(20, 90, 70, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -4px rgba(25, 60, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .btn-outline {
@@ -223,7 +227,7 @@ h1, h2, h3, h4, .logo, .brandmark {
     background: var(--btn-brand);
     color: #FFFFFF;
     border: none;
-    box-shadow: 0 6px 16px -4px rgba(20, 90, 70, 0.38);
+    box-shadow: 0 6px 16px -4px rgba(25, 60, 72, 0.38);
 }
 
 .btn-assist {
@@ -354,7 +358,7 @@ h1, h2, h3, h4, .logo, .brandmark {
     background: var(--btn-brand);
     border-color: transparent;
     color: #FFFFFF;
-    box-shadow: 0 6px 16px -4px rgba(20, 90, 70, 0.44);
+    box-shadow: 0 6px 16px -4px rgba(25, 60, 72, 0.44);
 }
 
 /* --- NAVIGATION --- */
@@ -469,7 +473,7 @@ nav {
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    box-shadow: 0 12px 26px -6px rgba(20, 90, 70, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    box-shadow: 0 12px 26px -6px rgba(25, 60, 72, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     animation: gentleFloat 4s ease-in-out infinite;
     transition: transform 0.3s var(--ease-spring);
 }
@@ -909,7 +913,7 @@ nav {
     justify-content: center;
     font-size: 1.8rem;
     border: 3px solid var(--surface);
-    box-shadow: 0 0 0 2px var(--mustard), 0 12px 26px -6px rgba(20, 90, 70, 0.48);
+    box-shadow: 0 0 0 2px var(--mustard), 0 12px 26px -6px rgba(25, 60, 72, 0.48);
     transition: transform 0.3s var(--ease-spring);
 }
 .avatar:hover { transform: scale(1.08) rotate(3deg); }
@@ -1329,8 +1333,8 @@ nav {
     gap: 6px;
     padding: 7px 13px;
     border-radius: 999px;
-    border: 1px solid rgba(214, 174, 99, 0.55);
-    background: rgba(214, 174, 99, 0.18);
+    border: 1px solid rgba(183, 125, 121, 0.55);
+    background: rgba(183, 125, 121, 0.18);
     color: #F7E8C6;
     font-weight: 700;
     font-size: 0.88rem;
@@ -1338,7 +1342,7 @@ nav {
     transition: background-color 0.2s ease;
 }
 .token-pill i { color: var(--mustard); width: auto; height: auto; background: none !important; }
-.token-pill:hover { background: rgba(214, 174, 99, 0.3); }
+.token-pill:hover { background: rgba(183, 125, 121, 0.3); }
 .cart-icon-btn {
     position: relative;
     display: inline-flex;
@@ -1375,11 +1379,11 @@ nav {
 .btn-sm { width: auto; padding: 7px 13px; font-size: 0.85rem; }
 .btn-xs { width: auto; padding: 5px 11px; font-size: 0.8rem; border-radius: 8px; }
 .btn-secondary {
-    background: var(--mustard);
-    color: #1f120e;
+    background: #315E69;
+    color: #FFFFFF;
     border: none;
 }
-.btn-secondary:hover { background: var(--mustard-deep); color: #fff; }
+.btn-secondary:hover { background: #193C48; color: #FFFFFF; }
 .hint-text { font-size: 0.86rem; color: var(--ink-soft); }
 .empty-state {
     padding: 32px 18px;
@@ -1504,13 +1508,13 @@ nav {
     margin-top: 22px;
     padding: 24px;
     border-radius: var(--radius-md);
-    background: #145A46;
+    background: #193C48;
     color: var(--on-emerald);
-    border: 1px solid rgba(214, 174, 99, 0.35);
+    border: 1px solid rgba(183, 125, 121, 0.45);
     box-shadow: var(--shadow-card);
 }
 body.dark-mode .wallet-card {
-    background: #103F31;
+    background: #122B34;
 }
 .wallet-card h3, .wallet-card h4 { color: var(--on-emerald); }
 .wallet-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -1522,7 +1526,7 @@ body.dark-mode .wallet-card {
     background: rgba(0, 0, 0, 0.18);
     padding: 6px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(214, 174, 99, 0.4);
+    border: 1px solid rgba(183, 125, 121, 0.4);
 }
 .wallet-stats {
     display: flex;
@@ -1671,7 +1675,7 @@ body.dark-mode .wallet-card {
     font-size: 0.84rem;
     font-weight: 700;
     margin-bottom: 14px;
-    border: 1px solid rgba(214, 174, 99, 0.45);
+    border: 1px solid rgba(183, 125, 121, 0.45);
 }
 .landing-features {
     display: grid;
@@ -1699,10 +1703,10 @@ body.dark-mode .wallet-card {
 .feature-item strong { display: block; font-size: 0.92rem; color: var(--ink); }
 .feature-item span { font-size: 0.82rem; color: var(--ink-soft); }
 .landing-footer {
-    padding: 18px 5%;
-    border-top: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-soft);
+    padding: 20px 5%;
+    border-top: 1px solid rgba(183, 125, 121, 0.30);
+    background: #193C48;
+    color: #E8DAD2;
     font-size: 0.85rem;
     display: flex;
     justify-content: space-between;
